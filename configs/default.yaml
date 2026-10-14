@@ -1,0 +1,37 @@
+paper:
+  slug: pridentity-generalizable-privacy-preserving-adversarial-perturbations-for
+  title: "PrIdentity: Generalizable Privacy-Preserving Adversarial Perturbations"
+data:
+  celeba_root: ../../datasets/celeba/extracted/celeba
+  lfw_root: ../../datasets/lfw
+  root: ../../datasets/celeba/extracted/celeba
+  train_ratio: 0.7
+  max_images: null
+model:
+  image_size: 112
+  embed_dim: 512
+  pretrained_backbone: true
+  eps: 0.1
+train:
+  protocol: full
+  seed: 42
+  num_workers: 4
+  batch_size: 64
+  backbone_epochs: 6
+  perturb_epochs: 10
+  optimizer: adam
+  lr_backbone: 0.05
+  lr_perturb: 0.001
+  momentum: 0.9
+  weight_decay: 0.0005
+  alpha_margin: 0.5
+eval:
+  batch_size: 128
+  max_lfw_pairs: null
+  probe_max: 2000
+paths:
+  checkpoint_dir: outputs/checkpoints/full
+  log_dir: outputs/logs/full
+  pred_dir: outputs/predictions/full
+  figure_dir: outputs/figures/full
+device: cuda
